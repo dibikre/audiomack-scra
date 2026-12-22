@@ -29,7 +29,7 @@ final class ModelePiste
         return [
             'id' => $id,
             'type' => $type,
-            'title' => (string) ($brut['title'] ?? 'Untitled'),
+            'title' => (string) ($brut['title'] ?? 'Sans titre'),
             'artist_display' => (string) ($brut['artist'] ?? $uploader['name'] ?? ''),
             'url_slug' => $slugTitre,
             'uploader_slug' => $slugArtiste,

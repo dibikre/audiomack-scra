@@ -4,12 +4,12 @@
       <circle cx="9" cy="9" r="5.5" />
       <path d="M13.5 13.5L17 17" />
     </svg>
-    <label class="visuellement-cache" for="champ-url">Track, artist, or Audiomack URL</label>
+    <label class="visuellement-cache" for="champ-url">Titre, artiste ou URL Audiomack</label>
     <input
       id="champ-url"
       class="champ-url"
       type="text"
-      placeholder="Track, artist, or Audiomack URL"
+      placeholder="Titre, artiste ou URL Audiomack"
       autocomplete="off"
       autocapitalize="off"
       spellcheck="false"
@@ -19,7 +19,7 @@
       aria-expanded="false"
       aria-controls="liste-suggestions"
     />
-    <button id="bouton-lancer" class="bouton bouton-primaire" type="submit">Search</button>
+    <button id="bouton-lancer" class="bouton bouton-primaire" type="submit">Rechercher</button>
   </form>
-  <ul class="suggestions" id="liste-suggestions" role="listbox" aria-label="Search suggestions" hidden></ul>
+  <ul class="suggestions" id="liste-suggestions" role="listbox" aria-label="Suggestions de recherche" hidden></ul>
 </div>

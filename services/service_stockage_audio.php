@@ -22,11 +22,11 @@ final class ServiceStockageAudio
     {
         if (!is_dir($this->dossierMusiques)) {
             if (!@mkdir($this->dossierMusiques, 0755, true) && !is_dir($this->dossierMusiques)) {
-                throw new RuntimeException('Unable to create local musiques directory.');
+                throw new RuntimeException('Impossible de créer le dossier local musiques.');
             }
         }
         if (!is_writable($this->dossierMusiques)) {
-            throw new RuntimeException('Local musiques directory is not writable.');
+            throw new RuntimeException('Le dossier local musiques n\'est pas accessible en écriture.');
         }
         return $this->dossierMusiques;
     }
@@ -81,14 +81,14 @@ final class ServiceStockageAudio
 
         $flux = @fopen($temporaire, 'wb');
         if ($flux === false) {
-            throw new RuntimeException('Unable to open temporary audio file for writing.');
+            throw new RuntimeException('Impossible d\'ouvrir le fichier audio temporaire en écriture.');
         }
 
         $canal = curl_init($urlSignee);
         if ($canal === false) {
             fclose($flux);
             @unlink($temporaire);
-            throw new RuntimeException('Unable to initialize audio download client.');
+            throw new RuntimeException('Impossible d\'initialiser le téléchargement audio.');
         }
 
         curl_setopt_array($canal, [
@@ -116,12 +116,12 @@ final class ServiceStockageAudio
                 'erreur' => $erreurCurl,
                 'cible' => $cible['chemin_relatif'],
             ]);
-            throw new RuntimeException('Failed to download remote audio stream.');
+            throw new RuntimeException('Échec du téléchargement du flux audio distant.');
         }
 
         if (!@rename($temporaire, $cible['chemin_absolu'])) {
             @unlink($temporaire);
-            throw new RuntimeException('Failed to save downloaded audio file.');
+            throw new RuntimeException('Échec de l\'enregistrement du fichier audio téléchargé.');
         }
 
         $cible['size_bytes'] = $taille;
@@ -136,11 +136,11 @@ final class ServiceStockageAudio
         $temporaire = $cible['chemin_absolu'] . '.part.' . bin2hex(random_bytes(4));
         if (@file_put_contents($temporaire, $binaire) === false) {
             @unlink($temporaire);
-            throw new RuntimeException('Unable to write local audio file.');
+            throw new RuntimeException('Impossible d\'écrire le fichier audio local.');
         }
         if (!@rename($temporaire, $cible['chemin_absolu'])) {
             @unlink($temporaire);
-            throw new RuntimeException('Unable to finalize local audio file.');
+            throw new RuntimeException('Impossible de finaliser le fichier audio local.');
         }
         $cible['size_bytes'] = strlen($binaire);
         return $cible;
@@ -149,7 +149,7 @@ final class ServiceStockageAudio
     public function envoyerFichierLocal(string $cheminAbsolu, string $mime, string $nomTelechargement): never
     {
         if (!is_file($cheminAbsolu)) {
-            ReponseHttp::envoyerErreur('Local audio file not found.', 404);
+            ReponseHttp::envoyerErreur('Fichier audio local introuvable.', 404);
         }
         $taille = (int) filesize($cheminAbsolu);
         http_response_code(200);

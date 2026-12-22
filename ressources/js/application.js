@@ -12,7 +12,7 @@ const ressembleAUneUrl = (t) => (
 );
 
 const champRecherche = parId('champ-url');
-const libelleBoutonPrincipal = () => (ressembleAUneUrl(champRecherche.value.trim()) ? 'Analyze' : 'Search');
+const libelleBoutonPrincipal = () => (ressembleAUneUrl(champRecherche.value.trim()) ? 'Analyser' : 'Rechercher');
 
 function majLibelleLancement() {
   const bouton = parId('bouton-lancer');
@@ -22,7 +22,7 @@ function majLibelleLancement() {
 function definirLancement(enCours, mode = 'analyse') {
   const bouton = parId('bouton-lancer');
   bouton.disabled = enCours;
-  bouton.textContent = enCours ? (mode === 'recherche' ? 'Searching...' : 'Analyzing...') : libelleBoutonPrincipal();
+  bouton.textContent = enCours ? (mode === 'recherche' ? 'Recherche...' : 'Analyse...') : libelleBoutonPrincipal();
 }
 
 function demarrerProgression() {
@@ -48,7 +48,7 @@ function masquerResultats() {
   parId('resultats-recherche').hidden = true;
 }
 
-function afficherChargement(msg = 'Fetching data...', mode = 'analyse') {
+function afficherChargement(msg = 'Récupération des données...', mode = 'analyse') {
   controleurSuggestionsUi.fermerSuggestions();
   parId('zone-statut').hidden = false;
   parId('boite-chargement').hidden = false;
@@ -100,9 +100,9 @@ function afficherResultatsAnalyse(donnees) {
     }));
     html += htmlCollection(donnees.collection);
   }
-  if (!html) html = '<div class="vide">No structured metadata found for this Audiomack URL.</div>';
+  if (!html) html = '<div class="vide">Aucune métadonnée structurée trouvée pour cette URL Audiomack.</div>';
   if (_rechercheActive) {
-    html = `<button type="button" class="bouton bouton-retour" id="bouton-retour">${iconeSvg('gauche', 16)}Back to results</button>${html}`;
+    html = `<button type="button" class="bouton bouton-retour" id="bouton-retour">${iconeSvg('gauche', 16)}Retour aux résultats</button>${html}`;
   }
 
   zone.innerHTML = html;
@@ -115,13 +115,13 @@ function afficherResultatsAnalyse(donnees) {
 
 async function lancerAnalyseUrl() {
   const url = champRecherche.value.trim();
-  if (!url) { afficherErreur('Please enter an Audiomack URL.'); return; }
-  afficherChargement('Fetching Audiomack metadata...');
+  if (!url) { afficherErreur('Veuillez saisir une URL Audiomack.'); return; }
+  afficherChargement('Récupération des métadonnées Audiomack...');
 
   try {
     const reponse = await fetch(`./api.php?action=analyser&url=${encodeURIComponent(url)}`);
     const resultat = await reponse.json();
-    if (!resultat.success) throw new Error(resultat.error || 'Unknown server error');
+    if (!resultat.success) throw new Error(resultat.error || 'Erreur serveur inconnue');
     terminerProgression(true);
     masquerStatut();
     definirLancement(false);
@@ -141,7 +141,7 @@ async function recupererPistes(requete, page = 1, show = 'music', sort = 'popula
   });
   const reponse = await fetch(`./api.php?${params.toString()}`);
   const resultat = await reponse.json();
-  if (!resultat.success) throw new Error(resultat.error || 'Unknown server error');
+  if (!resultat.success) throw new Error(resultat.error || 'Erreur serveur inconnue');
   return resultat;
 }
 
@@ -154,7 +154,7 @@ function afficherResultatsRecherche() {
 }
 
 async function rechercherTitres(requete, page = 1, show = 'music', sort = 'popular') {
-  afficherChargement(page > 1 ? `Loading page ${page}...` : 'Searching Audiomack...', 'recherche');
+  afficherChargement(page > 1 ? `Chargement de la page ${page}...` : 'Recherche sur Audiomack...', 'recherche');
   if (page > 1) window.scrollTo({ top: 0, behavior: 'smooth' });
   try {
     const resultat = await recupererPistes(requete, page, show, sort);
@@ -182,7 +182,7 @@ const controleurSuggestionsUi = initialiserSuggestions(champRecherche, recherche
 parId('formulaire').addEventListener('submit', (e) => {
   e.preventDefault();
   const texte = champRecherche.value.trim();
-  if (!texte) { afficherErreur('Enter a track name, artist, or Audiomack URL.'); return; }
+  if (!texte) { afficherErreur('Saisissez un titre, un artiste ou une URL Audiomack.'); return; }
   if (ressembleAUneUrl(texte)) { _rechercheActive = null; lancerAnalyseUrl(); }
   else rechercherTitres(texte);
 });

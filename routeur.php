@@ -14,7 +14,7 @@ if ($cheminRequete !== '/' && is_file($fichierLocal)) {
     $extension = strtolower(pathinfo($fichierLocal, PATHINFO_EXTENSION));
     if ($extension === 'php') {
         http_response_code(403);
-        echo 'Forbidden';
+        echo 'Accès interdit';
         return true;
     }
 
@@ -44,5 +44,5 @@ if ($cheminRequete === '/' || $cheminRequete === '/index.php') {
 
 http_response_code(404);
 header('Content-Type: text/plain; charset=utf-8');
-echo 'Not Found';
+echo 'Page introuvable';
 return true;

@@ -17,13 +17,13 @@ function afficherPageArtiste(donnees) {
   };
 
   const boutonRetour = _rechercheActive
-    ? `<button type="button" class="bouton bouton-retour" id="bouton-retour">${iconeSvg('gauche', 16)}Back to results</button>`
+    ? `<button type="button" class="bouton bouton-retour" id="bouton-retour">${iconeSvg('gauche', 16)}Retour aux résultats</button>`
     : '';
 
   const epingles = sections.epingles || [];
   const blocEpingles = epingles.length
     ? `<section class="artiste-section-epingles">
-         <h3 class="artiste-sous-titre">Pinned Releases</h3>
+         <h3 class="artiste-sous-titre">Publications épinglées</h3>
          <ul class="liste-pistes" data-source="epingles">${epingles.map((item, i) => htmlCartePiste(item, i)).join('')}</ul>
        </section>`
     : '';
@@ -38,7 +38,7 @@ function afficherPageArtiste(donnees) {
     ${construireEntetePageArtiste(artiste)}
     ${blocEpingles}
     <section class="artiste-explorateur">
-      <div class="barre-onglets-artiste" role="tablist" aria-label="Artist catalog">${barreOnglets}</div>
+      <div class="barre-onglets-artiste" role="tablist" aria-label="Catalogue de l'artiste">${barreOnglets}</div>
       <div id="contenu-onglet-artiste">${renduContenuOngletArtiste(sections, premierOnglet)}</div>
     </section>`;
 
@@ -49,12 +49,12 @@ function afficherPageArtiste(donnees) {
 
 async function ouvrirPageArtiste(slug) {
   if (!slug) return;
-  afficherChargement('Loading artist profile...');
+  afficherChargement('Chargement du profil artiste...');
   window.scrollTo({ top: 0, behavior: 'smooth' });
   try {
     const reponse = await fetch(`./api.php?action=artiste&slug=${encodeURIComponent(slug)}`);
     const resultat = await reponse.json();
-    if (!resultat.success) throw new Error(resultat.error || 'Unable to load artist page.');
+    if (!resultat.success) throw new Error(resultat.error || 'Impossible de charger la page artiste.');
     terminerProgression(true);
     masquerStatut();
     definirLancement(false);
@@ -71,13 +71,13 @@ async function chargerSuiteOngletArtiste(bouton) {
   const onglet = bouton.dataset.onglet;
   const pageSuivante = (_etatPageArtiste.pages[onglet] || 1) + 1;
   bouton.disabled = true;
-  bouton.textContent = 'Loading...';
+  bouton.textContent = 'Chargement...';
   try {
     const { artiste, sections } = _etatPageArtiste;
     const url = `./api.php?action=contenu_artiste&slug=${encodeURIComponent(artiste.url_slug)}&id=${encodeURIComponent(artiste.id)}&onglet=${encodeURIComponent(onglet)}&page=${pageSuivante}`;
     const reponse = await fetch(url);
     const resultat = await reponse.json();
-    if (!resultat.success) throw new Error(resultat.error || 'Failed to load items.');
+    if (!resultat.success) throw new Error(resultat.error || 'Échec du chargement des éléments.');
     const liste = sections[onglet] || [];
     const depart = liste.length;
     liste.push(...(resultat.items || []));
@@ -92,13 +92,13 @@ async function chargerSuiteOngletArtiste(bouton) {
     }
     if (resultat.suivant) {
       bouton.disabled = false;
-      bouton.textContent = 'Load more';
+      bouton.textContent = 'Charger plus';
     } else {
       bouton.closest('.recherche-pied').remove();
     }
   } catch (_) {
     bouton.disabled = false;
-    bouton.textContent = 'Retry';
+    bouton.textContent = 'Réessayer';
   }
 }
 

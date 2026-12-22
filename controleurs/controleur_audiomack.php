@@ -42,7 +42,7 @@ final class ControleurAudiomack
                 'sauvegarder' => $this->sauvegarder(),
                 'flux' => $this->flux(false),
                 'telecharger' => $this->flux(true),
-                default => ReponseHttp::envoyerErreur('Unknown action requested.', 400),
+                default => ReponseHttp::envoyerErreur('Action demandée inconnue.', 400),
             };
         } catch (InvalidArgumentException $erreur) {
             ReponseHttp::envoyerErreur($erreur->getMessage(), 400);
@@ -59,7 +59,7 @@ final class ControleurAudiomack
     {
         $url = ReponseHttp::lireParametreTexte('url', '', 600);
         if ($url === '') {
-            ReponseHttp::envoyerErreur('Please enter an Audiomack URL.', 400);
+            ReponseHttp::envoyerErreur('Veuillez saisir une URL Audiomack.', 400);
         }
 
         $donnees = $this->analyseUrl->analyserUrl($url);
@@ -70,7 +70,7 @@ final class ControleurAudiomack
     {
         $slug = ReponseHttp::lireParametreTexte('slug', '', 120);
         if ($slug === '') {
-            ReponseHttp::envoyerErreur('Please specify an artist slug.', 400);
+            ReponseHttp::envoyerErreur('Veuillez préciser un identifiant d\'artiste.', 400);
         }
 
         $donnees = $this->donneesArtiste->obtenirPageArtisteComplete($slug);
@@ -92,7 +92,7 @@ final class ControleurAudiomack
     {
         $requete = ReponseHttp::lireParametreTexte('q', '', 200);
         if ($requete === '') {
-            ReponseHttp::envoyerErreur('Please enter a search query.', 400);
+            ReponseHttp::envoyerErreur('Veuillez saisir une recherche.', 400);
         }
 
         $filtre = ReponseHttp::lireParametreTexte('show', 'music', 20);

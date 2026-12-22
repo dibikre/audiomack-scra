@@ -21,7 +21,7 @@ final class ServiceDonneesArtiste
         $slugPropre = $this->validerSlug($slugArtiste);
         $artisteBrut = $this->client->obtenirArtiste($slugPropre);
         if (empty($artisteBrut['id'])) {
-            throw new RuntimeException('Artist profile not found on Audiomack.');
+            throw new RuntimeException('Profil artiste introuvable sur Audiomack.');
         }
 
         $artiste = ModeleArtiste::normaliser($artisteBrut);
@@ -134,7 +134,7 @@ final class ServiceDonneesArtiste
     {
         $slugPropre = $this->validerSlug($slugArtiste);
         if (!ctype_digit($idArtiste)) {
-            throw new InvalidArgumentException('Invalid artist identifier.');
+            throw new InvalidArgumentException('Identifiant artiste invalide.');
         }
 
         $slugEncode = rawurlencode($slugPropre);
@@ -160,7 +160,7 @@ final class ServiceDonneesArtiste
             'reups' => $this->client->requeteGet('/artist/' . $slugEncode . '/reups', ['page' => $pageStr, 'exclude_tracks' => '1']),
             'acces_anticipe' => $this->client->requeteGet('/artist/' . $slugEncode . '/early-access', ['page' => $pageStr]),
             'apparitions_playlists' => $this->client->requeteGet('/analytics/artists/' . $idEncode . '/appears-on-playlists', ['page' => $pageStr, 'limit' => '20']),
-            default => throw new InvalidArgumentException('Unsupported artist tab requested.'),
+            default => throw new InvalidArgumentException('Onglet artiste non pris en charge.'),
         };
 
         $bruts = $onglet === 'apparitions_playlists'
@@ -181,7 +181,7 @@ final class ServiceDonneesArtiste
     {
         $slugPropre = trim($slugArtiste);
         if (!preg_match('/^[a-zA-Z0-9._-]{1,100}$/', $slugPropre)) {
-            throw new InvalidArgumentException('Invalid Audiomack artist slug.');
+            throw new InvalidArgumentException('Identifiant d\'artiste Audiomack invalide.');
         }
         return $slugPropre;
     }

@@ -2,7 +2,7 @@
 
 function construireLiensSociauxArtiste(artiste) {
   const liens = [
-    ['Website', artiste.website],
+    ['Site web', artiste.website],
     ['YouTube', artiste.youtube],
     ['Instagram', artiste.instagram],
     ['Twitter / X', artiste.twitter],
@@ -26,7 +26,7 @@ function construireEntetePageArtiste(artiste) {
     : `<span class="artiste-avatar-grand artiste-avatar-vide">${iconeSvg('utilisateur', 38)}</span>`;
 
   const badges = [
-    artiste.verified ? 'Verified' : null,
+    artiste.verified ? 'Vérifié' : null,
     artiste.verified_pro ? 'Pro' : null,
     artiste.genre || null,
     artiste.label || null,
@@ -38,7 +38,7 @@ function construireEntetePageArtiste(artiste) {
     : '';
 
   const boutonExterne = estUrlHttp(artiste.permalink_url)
-    ? `<a class="bouton bouton-secondaire" href="${echapperHtml(artiste.permalink_url)}" target="_blank" rel="noopener">Open on Audiomack ${iconeSvg('externe', 16)}</a>`
+    ? `<a class="bouton bouton-secondaire" href="${echapperHtml(artiste.permalink_url)}" target="_blank" rel="noopener">Ouvrir sur Audiomack ${iconeSvg('externe', 16)}</a>`
     : '';
 
   return `<section class="artiste-hero">
@@ -54,13 +54,13 @@ function construireEntetePageArtiste(artiste) {
         <div class="artiste-hero-actions">${boutonExterne}</div>
       </div>
       <dl class="stats-artiste-grille">
-        ${artiste.monthly_listeners != null ? htmlStatistique('Monthly listeners', formaterNombre(artiste.monthly_listeners)) : ''}
-        ${artiste.plays_count != null ? htmlStatistique('Total plays', formaterNombre(artiste.plays_count)) : ''}
-        ${htmlStatistique('Followers', formaterNombre(artiste.followers_count))}
-        ${htmlStatistique('Following', formaterNombre(artiste.following_count))}
-        ${htmlStatistique('Uploads', formaterNombre(artiste.upload_count))}
+        ${artiste.monthly_listeners != null ? htmlStatistique('Auditeurs mensuels', formaterNombre(artiste.monthly_listeners)) : ''}
+        ${artiste.plays_count != null ? htmlStatistique('Écoutes totales', formaterNombre(artiste.plays_count)) : ''}
+        ${htmlStatistique('Abonnés', formaterNombre(artiste.followers_count))}
+        ${htmlStatistique('Abonnements', formaterNombre(artiste.following_count))}
+        ${htmlStatistique('Publications', formaterNombre(artiste.upload_count))}
         ${htmlStatistique('Playlists', formaterNombre(artiste.playlists_count))}
-        ${htmlStatistique('Favorites', formaterNombre(artiste.favorites_count))}
+        ${htmlStatistique('Favoris', formaterNombre(artiste.favorites_count))}
         ${htmlStatistique('Reposts', formaterNombre(artiste.reup_count))}
       </dl>
       ${artiste.bio ? `<p class="artiste-bio">${echapperHtml(couperTexte(artiste.bio, 500))}</p>` : ''}
@@ -71,14 +71,14 @@ function construireEntetePageArtiste(artiste) {
 
 function construireOngletsArtiste(sections) {
   const candidats = [
-    ['pistes', 'Top Songs', (sections.pistes || []).length],
+    ['pistes', 'Meilleurs titres', (sections.pistes || []).length],
     ['albums', 'Albums', (sections.albums || []).length],
     ['playlists', 'Playlists', (sections.playlists || []).length],
-    ['favoris', 'Favorites', (sections.favoris || []).length],
+    ['favoris', 'Favoris', (sections.favoris || []).length],
     ['reups', 'Reups', (sections.reups || []).length],
-    ['acces_anticipe', 'Early Access', (sections.acces_anticipe || []).length, true],
-    ['apparitions_playlists', 'Appears On', (sections.apparitions_playlists || []).length, true],
-    ['soutiens', 'Supporters', (sections.donateurs || []).length + (sections.soutiens_autres || []).length, true],
+    ['acces_anticipe', 'Accès anticipé', (sections.acces_anticipe || []).length, true],
+    ['apparitions_playlists', 'Présent dans', (sections.apparitions_playlists || []).length, true],
+    ['soutiens', 'Soutiens', (sections.donateurs || []).length + (sections.soutiens_autres || []).length, true],
   ];
   return candidats
     .filter(([, , compte, optionnel]) => !optionnel || compte > 0)
@@ -89,12 +89,12 @@ function htmlSectionSoutiens(sections) {
   const donateurs = sections.donateurs || [];
   const soutiensAutres = sections.soutiens_autres || [];
   if (!donateurs.length && !soutiensAutres.length) {
-    return '<div class="vide">No supporter activity found for this artist.</div>';
+    return '<div class="vide">Aucune activité de soutien trouvée pour cet artiste.</div>';
   }
 
   const listeDonateurs = donateurs.length
     ? `<div>
-         <h3 class="artiste-sous-titre">Top Supporters</h3>
+         <h3 class="artiste-sous-titre">Principaux soutiens</h3>
          <ul class="liste-donateurs">${donateurs.map((d) => {
            const a = d.artiste;
            const avatar = a.avatar_url
@@ -105,7 +105,7 @@ function htmlSectionSoutiens(sections) {
              ${avatar}
              <div class="donateur-info">
                <button type="button" class="lien-artiste donateur-nom" data-artiste-slug="${echapperHtml(a.url_slug)}">${echapperHtml(a.name)}${a.verified ? ICONE_VERIFIE : ''}</button>
-               <span class="donateur-meta">@${echapperHtml(a.url_slug)} · ${formaterNombre(d.nombre_soutiens)} gifts · ${formaterNombre(d.montant_total)} pts</span>
+               <span class="donateur-meta">@${echapperHtml(a.url_slug)} · ${formaterNombre(d.nombre_soutiens)} cadeaux · ${formaterNombre(d.montant_total)} pts</span>
              </div>
            </li>`;
          }).join('')}</ul>
@@ -114,7 +114,7 @@ function htmlSectionSoutiens(sections) {
 
   const listeSoutiens = soutiensAutres.length
     ? `<div>
-         <h3 class="artiste-sous-titre">Recently Supported Music</h3>
+         <h3 class="artiste-sous-titre">Musiques soutenues récemment</h3>
          <ul class="liste-pistes" data-source="soutiens_autres">${soutiensAutres.map((s, i) => htmlCartePiste(s.media, i)).join('')}</ul>
        </div>`
     : '';
@@ -125,10 +125,10 @@ function htmlSectionSoutiens(sections) {
 function renduContenuOngletArtiste(sections, onglet) {
   if (onglet === 'soutiens') return htmlSectionSoutiens(sections);
   const items = sections[onglet] || [];
-  if (!items.length) return '<div class="vide">No items available in this section yet.</div>';
+  if (!items.length) return '<div class="vide">Aucun élément disponible dans cette section pour le moment.</div>';
   const aSuite = Boolean(sections.suite && sections.suite[onglet]);
   const boutonPlus = aSuite
-    ? `<div class="recherche-pied"><button type="button" class="bouton bouton-secondaire" id="bouton-plus-artiste" data-onglet="${echapperHtml(onglet)}">Load more</button></div>`
+    ? `<div class="recherche-pied"><button type="button" class="bouton bouton-secondaire" id="bouton-plus-artiste" data-onglet="${echapperHtml(onglet)}">Charger plus</button></div>`
     : '';
   return `<ul class="liste-pistes" data-source="${echapperHtml(onglet)}">${items.map((item, i) => htmlCartePiste(item, i)).join('')}</ul>${boutonPlus}`;
 }

@@ -76,7 +76,7 @@ class LecteurOnde {
     if (this.sourcePrete) return Promise.resolve();
     if (!this.promesseSource) {
       this.promesseSource = new Promise((resoudre, rejeter) => {
-        if (!this.piste.stream_proxy_url) { rejeter(new Error('Stream unavailable')); return; }
+        if (!this.piste.stream_proxy_url) { rejeter(new Error('Flux indisponible')); return; }
         const ok = () => {
           nettoyer();
           this.sourcePrete = true;
@@ -87,7 +87,7 @@ class LecteurOnde {
           this.majTempsTotal();
           resoudre();
         };
-        const ko = () => { nettoyer(); rejeter(new Error('Audio stream could not be loaded.')); };
+        const ko = () => { nettoyer(); rejeter(new Error('Impossible de charger le flux audio.')); };
         const nettoyer = () => {
           this.audio.removeEventListener('loadedmetadata', ok);
           this.audio.removeEventListener('error', ko);
@@ -116,7 +116,7 @@ class LecteurOnde {
     if (!this.lectureDemandee || this.detruit) return;
     try { await this.audio.play(); } catch (e) {
       this.lectureDemandee = false;
-      if (e && e.name !== 'AbortError') this.afficherMessage('Playback was blocked by the browser. Click Play again.');
+      if (e && e.name !== 'AbortError') this.afficherMessage('La lecture a été bloquée par le navigateur. Cliquez à nouveau sur Lecture.');
     }
     this.majEtat();
   }
@@ -150,7 +150,7 @@ class LecteurOnde {
     const attente = (this.lectureDemandee && !enLecture) || (enLecture && this.enAttente);
     this.racine.classList.toggle('en-lecture', enLecture);
     this.racine.classList.toggle('attente', attente);
-    this.boutonLecture.setAttribute('aria-label', (enLecture || this.lectureDemandee) ? 'Pause' : 'Play');
+    this.boutonLecture.setAttribute('aria-label', (enLecture || this.lectureDemandee) ? 'Pause' : 'Lecture');
   }
   majTemps() {
     const duree = this.duree;
@@ -160,7 +160,7 @@ class LecteurOnde {
     this.secondeAffichee = seconde;
     this.tempsCourant.textContent = formaterTemps(temps);
     this.zoneOnde.setAttribute('aria-valuenow', String(seconde));
-    this.zoneOnde.setAttribute('aria-valuetext', `${formaterTemps(temps)} of ${formaterTemps(duree)}`);
+    this.zoneOnde.setAttribute('aria-valuetext', `${formaterTemps(temps)} sur ${formaterTemps(duree)}`);
   }
   majTempsTotal() {
     const duree = this.duree;
@@ -181,11 +181,11 @@ class LecteurOnde {
     this.zoneVolume.dataset.niveau = niveau;
     this.curseurVolume.value = String(pct);
     this.curseurVolume.style.setProperty('--p', `${pct}%`);
-    this.boutonMuet.setAttribute('aria-label', niveau === 'muet' ? 'Unmute' : 'Mute');
+    this.boutonMuet.setAttribute('aria-label', niveau === 'muet' ? 'Réactiver le son' : 'Couper le son');
   }
   majVitesse() {
     this.boutonVitesse.textContent = `${this.audio.playbackRate}x`;
-    this.boutonVitesse.setAttribute('aria-label', `Playback speed: ${this.audio.playbackRate}x`);
+    this.boutonVitesse.setAttribute('aria-label', `Vitesse de lecture : ${this.audio.playbackRate}x`);
   }
   afficherMessage(texte) {
     this.zoneMessage.textContent = texte;

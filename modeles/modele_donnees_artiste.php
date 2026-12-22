@@ -88,7 +88,7 @@ final class ModeleDonneesArtiste
             'artiste_slug' => $slugArtiste,
             'url' => $url,
             'pochette' => Formatage::construireUrlImage($imageBase, 400),
-            'duree' => $nbPistes > 0 ? $nbPistes . ' tracks' : 'Playlist',
+            'duree' => $nbPistes > 0 ? $nbPistes . ' titres' : 'Playlist',
             'nombre_pistes' => $nbPistes,
             'genre' => (string) ($brut['genre'] ?? ''),
             'mis_a_jour' => (string) ($brut['time_ago'] ?? ''),
@@ -157,7 +157,7 @@ final class ModeleDonneesArtiste
                 continue;
             }
             $soutiens[] = [
-                'produit' => (string) ($item['product'] ?? 'Support'),
+                'produit' => (string) ($item['product'] ?? 'Soutien'),
                 'date_soutien' => Formatage::convertirDateIso($item['donation_time'] ?? null),
                 'media' => $media,
             ];

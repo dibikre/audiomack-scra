@@ -34,7 +34,7 @@ final class ModeleCollection
             $pistes[] = [
                 'index' => $index + 1,
                 'id' => $id,
-                'title' => (string) ($element['title'] ?? 'Track ' . ($index + 1)),
+                'title' => (string) ($element['title'] ?? 'Piste ' . ($index + 1)),
                 'artist' => (string) ($element['artist'] ?? $brut['artist'] ?? ''),
                 'duration_s' => (int) ($element['duration'] ?? 0),
                 'duration_human' => Formatage::formaterDureeHumaine((int) ($element['duration'] ?? 0)),

@@ -1,7 +1,7 @@
 'use strict';
 
 const parId = (id) => document.getElementById(id);
-const formaterNombre = (n) => (n == null ? '-' : Number(n).toLocaleString('en-US'));
+const formaterNombre = (n) => (n == null ? '-' : Number(n).toLocaleString('fr-FR'));
 const echapperHtml = (s) => (
   s == null ? '' : String(s)
     .replace(/&/g, '&amp;')
@@ -18,7 +18,7 @@ function formaterDateAnglaise(iso) {
   const date = new Date(iso);
   return Number.isNaN(date.getTime())
     ? String(iso)
-    : date.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+    : date.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
 }
 
 function formaterTemps(secondes) {
@@ -33,7 +33,7 @@ function formaterTemps(secondes) {
 function formaterOctets(octets) {
   if (!Number.isFinite(octets) || octets <= 0) return null;
   const mb = octets / (1024 * 1024);
-  return `${mb.toFixed(1)} MB`;
+  return `${mb.toFixed(1).replace('.', ',')} Mo`;
 }
 
 const CHEMINS_ICONES = {
@@ -56,7 +56,7 @@ const iconeSvg = (nom, taille = 18) => (
   `<svg width="${taille}" height="${taille}" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${CHEMINS_ICONES[nom]}</svg>`
 );
 
-const ICONE_VERIFIE = '<svg width="20" height="20" viewBox="0 0 20 20" role="img"><title>Verified account</title><circle cx="10" cy="10" r="10" fill="currentColor"/><path d="M5.8 10.4l2.8 2.8 5.6-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const ICONE_VERIFIE = '<svg width="20" height="20" viewBox="0 0 20 20" role="img"><title>Compte vérifié</title><circle cx="10" cy="10" r="10" fill="currentColor"/><path d="M5.8 10.4l2.8 2.8 5.6-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 function ligneDetail(cle, valeur, estLien = false, copiable = false) {
   if (valeur == null || valeur === '') return '';
@@ -65,7 +65,7 @@ function ligneDetail(cle, valeur, estLien = false, copiable = false) {
     ? `<a href="${echapperHtml(texte)}" target="_blank" rel="noopener">${echapperHtml(texte)}</a>`
     : echapperHtml(texte);
   const boutonCopie = copiable
-    ? `<button type="button" class="bouton-copier" data-copie="${echapperHtml(texte)}">${iconeSvg('copier', 14)}<span>Copy</span></button>`
+    ? `<button type="button" class="bouton-copier" data-copie="${echapperHtml(texte)}">${iconeSvg('copier', 14)}<span>Copier</span></button>`
     : '';
   return `<div class="detail"><dt class="detail-cle">${echapperHtml(cle)}</dt><dd class="detail-valeur">${affichage}</dd>${boutonCopie}</div>`;
 }
@@ -123,6 +123,6 @@ async function gererCopiePressePapier(bouton) {
   const libelle = bouton.querySelector('span');
   const original = libelle.textContent;
   bouton.classList.add('copie');
-  libelle.textContent = 'Copied';
+  libelle.textContent = 'Copié';
   setTimeout(() => { bouton.classList.remove('copie'); libelle.textContent = original; }, 1500);
 }

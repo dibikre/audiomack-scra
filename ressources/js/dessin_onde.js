@@ -21,9 +21,9 @@ const ICONES_LECTEUR = {
 };
 
 function htmlLecteur() {
-  return `<section class="lecteur" aria-label="Audio player">
+  return `<section class="lecteur" aria-label="Lecteur audio">
     <div class="lecteur-lecture">
-      <button type="button" class="lecteur-bouton" data-role="lecture" aria-label="Play">
+      <button type="button" class="lecteur-bouton" data-role="lecture" aria-label="Lecture">
         <span class="lecteur-bouton-halo" aria-hidden="true"></span>
         ${ICONES_LECTEUR.lecture}${ICONES_LECTEUR.pause}
         <span class="spinner spinner-blanc" aria-hidden="true"></span>
@@ -35,16 +35,16 @@ function htmlLecteur() {
       <span class="egaliseur" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
     </div>
     <div class="lecteur-outils">
-      <button type="button" class="lecteur-outil" data-role="reculer" aria-label="Rewind ${SAUT_SECONDES} seconds">${ICONES_LECTEUR.reculer}</button>
-      <button type="button" class="lecteur-outil" data-role="avancer" aria-label="Forward ${SAUT_SECONDES} seconds">${ICONES_LECTEUR.avancer}</button>
-      <button type="button" class="lecteur-outil lecteur-vitesse" data-role="vitesse" aria-label="Playback speed: 1x">1x</button>
+      <button type="button" class="lecteur-outil" data-role="reculer" aria-label="Reculer de ${SAUT_SECONDES} secondes">${ICONES_LECTEUR.reculer}</button>
+      <button type="button" class="lecteur-outil" data-role="avancer" aria-label="Avancer de ${SAUT_SECONDES} secondes">${ICONES_LECTEUR.avancer}</button>
+      <button type="button" class="lecteur-outil lecteur-vitesse" data-role="vitesse" aria-label="Vitesse de lecture : 1x">1x</button>
       <div class="lecteur-volume" data-role="zone-volume" data-niveau="haut">
-        <button type="button" class="lecteur-outil" data-role="muet" aria-label="Mute">${ICONES_LECTEUR.volHaut}${ICONES_LECTEUR.volBas}${ICONES_LECTEUR.volMuet}</button>
+        <button type="button" class="lecteur-outil" data-role="muet" aria-label="Couper le son">${ICONES_LECTEUR.volHaut}${ICONES_LECTEUR.volBas}${ICONES_LECTEUR.volMuet}</button>
         <input type="range" class="lecteur-curseur" data-role="volume" min="0" max="100" step="1" value="100" aria-label="Volume" />
       </div>
     </div>
     <div class="lecteur-bas">
-      <div class="lecteur-onde" data-role="onde" tabindex="0" role="slider" aria-label="Seek position" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" aria-valuetext="0:00">
+      <div class="lecteur-onde" data-role="onde" tabindex="0" role="slider" aria-label="Position de lecture" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" aria-valuetext="0:00">
         <canvas></canvas>
         <div class="lecteur-infobulle" data-role="infobulle" hidden>0:00</div>
       </div>

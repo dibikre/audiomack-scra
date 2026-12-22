@@ -27,13 +27,13 @@ final class ServiceFluxAudio
     public function verifierFlux(string $idPiste, string $titre = ''): array
     {
         if (!ctype_digit($idPiste)) {
-            throw new InvalidArgumentException('Invalid track identifier.');
+            throw new InvalidArgumentException('Identifiant de piste invalide.');
         }
 
         $playData = $this->client->obtenirUrlLecture($idPiste);
         $urlSignee = (string) ($playData['signedUrl'] ?? '');
         if ($urlSignee === '') {
-            throw new RuntimeException('No playable stream available for this track.');
+            throw new RuntimeException('Aucun flux audio disponible pour ce titre.');
         }
 
         $infosEntete = $this->inspecterEntetesFlux($urlSignee);
@@ -63,7 +63,7 @@ final class ServiceFluxAudio
     public function sauvegarderAudio(string $idPiste, string $titre = ''): array
     {
         if (!ctype_digit($idPiste)) {
-            throw new InvalidArgumentException('Invalid track identifier.');
+            throw new InvalidArgumentException('Identifiant de piste invalide.');
         }
 
         $nomTitre = trim($titre) !== '' ? $titre : ('audiomack_' . $idPiste);
@@ -71,7 +71,7 @@ final class ServiceFluxAudio
             $playData = $this->client->obtenirUrlLecture($idPiste);
             $urlSignee = (string) ($playData['signedUrl'] ?? '');
             if ($urlSignee === '') {
-                throw new RuntimeException('Signed stream URL missing.');
+                throw new RuntimeException('URL de flux signé manquante.');
             }
             $infos = $this->inspecterEntetesFlux($urlSignee);
             $mime = $infos['content_type'] ?: 'audio/mp4';
@@ -105,7 +105,7 @@ final class ServiceFluxAudio
     public function diffuserFlux(string $idPiste, bool $telechargement, string $titre = 'track'): never
     {
         if (!ctype_digit($idPiste)) {
-            ReponseHttp::envoyerErreur('Invalid track identifier.', 400);
+            ReponseHttp::envoyerErreur('Identifiant de piste invalide.', 400);
         }
 
         if ($telechargement) {
@@ -121,7 +121,7 @@ final class ServiceFluxAudio
             $playData = $this->client->obtenirUrlLecture($idPiste);
             $urlSignee = (string) ($playData['signedUrl'] ?? '');
             if ($urlSignee === '') {
-                throw new RuntimeException('Signed stream URL missing.');
+                throw new RuntimeException('URL de flux signé manquante.');
             }
             $this->relayerUrl($urlSignee, false, $titre);
         } catch (Throwable $erreur) {
@@ -130,7 +130,7 @@ final class ServiceFluxAudio
             if ($binaireHar !== null) {
                 $this->envoyerBinaire($binaireHar, 'audio/mp4', false, $titre, 'm4a');
             }
-            ReponseHttp::envoyerErreur('Unable to stream audio: ' . $erreur->getMessage(), 502);
+            ReponseHttp::envoyerErreur('Impossible de diffuser l\'audio : ' . $erreur->getMessage(), 502);
         }
     }
 
@@ -180,7 +180,7 @@ final class ServiceFluxAudio
 
         $canal = curl_init($urlSignee);
         if ($canal === false) {
-            throw new RuntimeException('Stream relay initialization failed.');
+            throw new RuntimeException('Échec de l\'initialisation du relais audio.');
         }
 
         $entetesRequete = ['User-Agent: ' . ConfigurationApi::AGENT_UTILISATEUR];

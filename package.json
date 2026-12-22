@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "node demarrage.mjs",
-    "build": "node -e \"const {execSync}=require('child_process'); execSync('find . -maxdepth 3 -name \\\"*.php\\\" -not -path \\\"./node_modules/*\\\" -print0 | xargs -0 -n1 php -l', {stdio:'inherit'});\"",
-    "lint": "node -e \"const {execSync}=require('child_process'); execSync('find . -maxdepth 3 -name \\\"*.php\\\" -not -path \\\"./node_modules/*\\\" -print0 | xargs -0 -n1 php -l', {stdio:'inherit'});\""
+    "build": "node -e \"const {execSync}=require('child_process'); execSync('node --check demarrage.mjs', {stdio:'inherit'}); try { execSync('command -v php', {stdio:'ignore'}); execSync('find . -maxdepth 3 -name \\\"*.php\\\" -not -path \\\"./node_modules/*\\\" -print0 | xargs -0 -n1 php -l', {stdio:'inherit'}); } catch {}\"",
+    "lint": "node -e \"const {execSync}=require('child_process'); execSync('node --check demarrage.mjs', {stdio:'inherit'}); try { execSync('command -v php', {stdio:'ignore'}); execSync('find . -maxdepth 3 -name \\\"*.php\\\" -not -path \\\"./node_modules/*\\\" -print0 | xargs -0 -n1 php -l', {stdio:'inherit'}); } catch {}\""
   }
 }

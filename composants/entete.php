@@ -10,5 +10,5 @@
     </span>
     AM Scraper
   </a>
-  <span class="entete-note">Audiomack Metadata &amp; Stream Extractor</span>
+  <span class="entete-note">Extracteur de métadonnées &amp; flux Audiomack</span>
 </header>

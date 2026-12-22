@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light" />
   <meta name="theme-color" content="#ffffff" />
-  <meta name="description" content="Audiomack metadata extractor, interactive waveform player, and audio stream downloader." />
-  <meta property="og:title" content="AM Scraper - Audiomack Metadata &amp; Audio Extractor" />
-  <meta property="og:description" content="Search any Audiomack track, album, or artist URL to inspect stats, publisher metadata, play waveforms, and download audio." />
-  <title>AM Scraper - Audiomack Metadata &amp; Audio Extractor</title>
+  <meta name="description" content="Extracteur de métadonnées Audiomack, lecteur à forme d'onde interactive et téléchargeur audio." />
+  <meta property="og:title" content="AM Scraper - Extracteur de métadonnées et audio Audiomack" />
+  <meta property="og:description" content="Recherchez n'importe quel morceau, album ou artiste Audiomack pour voir ses statistiques, métadonnées d'éditeur, lire la forme d'onde et télécharger l'audio." />
+  <title>AM Scraper - Extracteur de métadonnées et audio Audiomack</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -24,8 +24,8 @@
     <main class="hero">
       <div class="intro">
         <div class="intro-contenu">
-          <h1 class="titre-principal">Search any Audiomack track, get every detail.</h1>
-          <p class="sous-titre">Type a track or artist name, or paste an Audiomack link: waveform playback, streaming stats, publisher metadata, and audio download.</p>
+          <h1 class="titre-principal">Recherchez n'importe quel titre Audiomack, obtenez chaque détail.</h1>
+          <p class="sous-titre">Tapez un titre ou un nom d'artiste, ou collez un lien Audiomack : lecture par forme d'onde, statistiques d'écoute, métadonnées éditeur et téléchargement audio.</p>
         </div>
       </div>
 
@@ -35,12 +35,12 @@
 
       <div class="statut" id="zone-statut" hidden>
         <div class="chargement" id="boite-chargement" role="status" hidden>
-          <span class="spinner"></span><span id="message-chargement">Fetching data...</span>
+          <span class="spinner"></span><span id="message-chargement">Récupération des données...</span>
         </div>
         <div class="erreur" id="boite-erreur" role="alert" hidden></div>
       </div>
 
-      <section class="resultats" id="resultats-recherche" aria-label="Search results" hidden></section>
+      <section class="resultats" id="resultats-recherche" aria-label="Résultats de recherche" hidden></section>
       <div class="resultats" id="resultats" hidden></div>
     </main>
   </div>

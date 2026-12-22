@@ -37,17 +37,17 @@ final class ServiceClientAudiomack
             if ($secours !== null) {
                 return $secours;
             }
-            throw new RuntimeException('Network error while contacting Audiomack API.');
+            throw new RuntimeException('Erreur réseau lors de la connexion à l\'API Audiomack.');
         }
 
         $donnees = json_decode((string) $corps, true);
         if (!is_array($donnees)) {
             $this->journal->erreur('Reponse JSON invalide depuis Audiomack', ['chemin' => $cheminPropre, 'http' => $codeHttp]);
-            throw new RuntimeException('Invalid response received from Audiomack API.');
+            throw new RuntimeException('Réponse invalide reçue depuis l\'API Audiomack.');
         }
 
         if ($codeHttp >= 400) {
-            $messageApi = (string) ($donnees['message'] ?? $donnees['error'] ?? ('Audiomack API returned HTTP ' . $codeHttp));
+            $messageApi = (string) ($donnees['message'] ?? $donnees['error'] ?? ('L\'API Audiomack a renvoyé le code HTTP ' . $codeHttp));
             $this->journal->avertissement('Erreur API Audiomack', ['chemin' => $cheminPropre, 'http' => $codeHttp, 'message' => $messageApi]);
             throw new RuntimeException($messageApi);
         }
@@ -111,7 +111,7 @@ final class ServiceClientAudiomack
 
         $canal = curl_init($urlComplete);
         if ($canal === false) {
-            throw new RuntimeException('Unable to initialize HTTP client.');
+            throw new RuntimeException('Impossible d\'initialiser le client HTTP.');
         }
 
         curl_setopt_array($canal, [

@@ -53,7 +53,7 @@ final class ServiceAnalyseUrl
         $parties = parse_url($propre);
         $hote = strtolower((string) ($parties['host'] ?? ''));
         if (!in_array($hote, ['audiomack.com', 'www.audiomack.com', 'm.audiomack.com'], true)) {
-            throw new InvalidArgumentException('Please enter a valid Audiomack URL (audiomack.com).');
+            throw new InvalidArgumentException('Veuillez saisir une URL Audiomack valide (audiomack.com).');
         }
 
         $chemin = trim((string) ($parties['path'] ?? ''), '/');
@@ -74,13 +74,13 @@ final class ServiceAnalyseUrl
             ];
         }
 
-        throw new InvalidArgumentException('Unsupported Audiomack URL format. Try a song, album, playlist, or artist link.');
+        throw new InvalidArgumentException('Format d\'URL Audiomack non pris en charge. Essayez un lien de titre, d\'album, de playlist ou d\'artiste.');
     }
 
     private function chargerPiste(array $brut): array
     {
         if (empty($brut['id'])) {
-            throw new RuntimeException('Track not found on Audiomack.');
+            throw new RuntimeException('Titre introuvable sur Audiomack.');
         }
 
         $piste = ModelePiste::normaliser($brut);
@@ -105,7 +105,12 @@ final class ServiceAnalyseUrl
     private function chargerCollection(array $brut, string $type): array
     {
         if (empty($brut['id'])) {
-            throw new RuntimeException(ucfirst($type) . ' not found on Audiomack.');
+            $libelle = match ($type) {
+                'album' => 'Album',
+                'playlist' => 'Playlist',
+                default => ucfirst($type),
+            };
+            throw new RuntimeException($libelle . ' introuvable sur Audiomack.');
         }
 
         $collection = ModeleCollection::normaliser($brut, $type);

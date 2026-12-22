@@ -24,21 +24,21 @@ function htmlArtisteVerifieRecherche(artiste) {
     ${avatar}
     <div class="artiste-identite">
       <div class="artiste-nom">${echapperHtml(artiste.name)}${artiste.verified ? ICONE_VERIFIE : ''}</div>
-      <div class="artiste-pseudo">@${echapperHtml(artiste.url_slug)} · ${formaterNombre(artiste.followers_count)} followers</div>
+      <div class="artiste-pseudo">@${echapperHtml(artiste.url_slug)} · ${formaterNombre(artiste.followers_count)} abonnés</div>
     </div>
-    <button type="button" class="bouton bouton-secondaire bouton-profil-artiste" data-artiste-slug="${echapperHtml(artiste.url_slug)}">${iconeSvg('utilisateur', 16)}View artist page</button>
+    <button type="button" class="bouton bouton-secondaire bouton-profil-artiste" data-artiste-slug="${echapperHtml(artiste.url_slug)}">${iconeSvg('utilisateur', 16)}Voir la page artiste</button>
   </div>`;
 }
 
 function htmlFiltresRecherche(show, sort) {
   const filtres = [
-    ['music', 'All Music'],
-    ['songs', 'Songs'],
+    ['music', 'Tout'],
+    ['songs', 'Titres'],
     ['albums', 'Albums'],
   ];
   const tris = [
-    ['popular', 'Most Popular'],
-    ['recent', 'Most Recent'],
+    ['popular', 'Populaires'],
+    ['recent', 'Récents'],
   ];
 
   const htmlTypes = filtres.map(([cle, libelle]) => (
@@ -50,8 +50,8 @@ function htmlFiltresRecherche(show, sort) {
   )).join('');
 
   return `<div class="recherche-filtres">
-    <div class="recherche-groupe-filtres" role="group" aria-label="Result type">${htmlTypes}</div>
-    <div class="recherche-groupe-filtres" role="group" aria-label="Sort order">${htmlTris}</div>
+    <div class="recherche-groupe-filtres" role="group" aria-label="Type de résultat">${htmlTypes}</div>
+    <div class="recherche-groupe-filtres" role="group" aria-label="Ordre de tri">${htmlTris}</div>
   </div>`;
 }
 
@@ -65,13 +65,13 @@ function htmlBarrePagination(page, precedent, suivant) {
     return `<button type="button" class="pagination-page${actif ? ' actif' : ''}" data-page="${item}"${actif ? ' aria-current="page"' : ''}>${item}</button>`;
   }).join('');
 
-  return `<nav class="pagination-recherche" aria-label="Search results pagination">
+  return `<nav class="pagination-recherche" aria-label="Pagination des résultats">
     <button type="button" class="bouton bouton-secondaire pagination-nav" data-page="${page - 1}" ${precedent ? '' : 'disabled'}>
-      ${iconeSvg('gauche', 16)}<span>Previous</span>
+      ${iconeSvg('gauche', 16)}<span>Précédent</span>
     </button>
     <div class="pagination-numeros">${htmlNumeros}</div>
     <button type="button" class="bouton bouton-secondaire pagination-nav" data-page="${page + 1}" ${suivant ? '' : 'disabled'}>
-      <span>Next</span>${iconeSvg('droite', 16)}
+      <span>Suivant</span>${iconeSvg('droite', 16)}
     </button>
   </nav>`;
 }
@@ -80,7 +80,7 @@ function htmlResultatsRecherche(etat) {
   const { requete, pistes, page, precedent, suivant, show, sort, artiste_verifie: artisteVerifie } = etat;
   const entete = `<div class="recherche-entete">
     <div class="recherche-titre-bloc">
-      <h2 class="rubrique-titre">Results for "${echapperHtml(requete)}"</h2>
+      <h2 class="rubrique-titre">Résultats pour « ${echapperHtml(requete)} »</h2>
       <span class="puce">Page ${page}</span>
     </div>
     ${htmlFiltresRecherche(show, sort)}
@@ -90,7 +90,7 @@ function htmlResultatsRecherche(etat) {
   const contenu = pistes.length
     ? `<ul class="liste-pistes" id="liste-pistes">${pistes.map(htmlCartePiste).join('')}</ul>
        ${htmlBarrePagination(page, precedent, suivant)}`
-    : `<div class="vide">No results found on page ${page} for "${echapperHtml(requete)}".</div>
+    : `<div class="vide">Aucun résultat trouvé sur la page ${page} pour « ${echapperHtml(requete)} ».</div>
        ${page > 1 ? htmlBarrePagination(page, precedent, false) : ''}`;
 
   return `<div>${entete}${blocArtiste}${contenu}</div>`;

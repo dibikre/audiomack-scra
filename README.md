@@ -6,25 +6,24 @@
 
 ## Fonctionnalités principales
 
-- **Recherche et suggestions en direct** : tapez le nom d'un artiste ou d'un morceau pour obtenir des suggestions automatiques et parcourir les résultats page par page (avec filtres `music`, `songs`, `albums` et tri `popular`, `recent`).
+- **Recherche et suggestions en direct** : tapez le nom d'un artiste ou d'un morceau pour obtenir des suggestions automatiques et parcourir les résultats page par page (avec filtres `Tout`, `Titres`, `Albums` et tri `Populaires`, `Récents`).
 - **Analyse d'URL ou d'identifiant** : collez directement un lien `audiomack.com` (morceau, album, playlist ou profil artiste) ou un identifiant numérique de piste (ex. `24088244`).
 - **Métadonnées détaillées** : pochette, durée, statistiques (écoutes, favoris, reposts, playlists, commentaires, téléchargements), genre, date de sortie, label, ISRC, UPC/EAN, producteur, mentions P/C, etc.
-- **Page artiste complète** : affiche le profil, les titres épinglés, les morceaux, les albums, les playlists, les favoris, les reups, l'accès anticipé, les principaux soutiens (donateurs) et les apparitions en playlists.
+- **Page artiste complète** : affiche le profil, les publications épinglées, les meilleurs titres, les albums, les playlists, les favoris, les reups, l'accès anticipé, les principaux soutiens (donateurs) et les apparitions en playlists.
 - **Lecteur audio interactif** : forme d'onde cliquable pour avancer/reculer dans le morceau et lecteur persistant en bas d'écran (**dock**).
 - **Vérification, sauvegarde et téléchargement audio** : inspecte le format du flux (M4A/AAC ou MP3), sauvegarde localement le fichier dans le dossier `musiques/` et permet de le télécharger dans le navigateur.
-- **Mode secours hors-ligne (HAR)** : si l'API Audiomack est inaccessible, le serveur lit automatiquement les captures locales (`skills-api-audiomack.har`, `skill-artiste-data.har`, `skill-pagination-recherche.har`).
+- **Interface entièrement en français** : libellés, lecteur, dates, nombres et messages d'erreur en français.
 
 ---
 
 ## Prérequis
 
-Pour lancer le projet sur votre ordinateur, vous avez besoin de :
+Pour lancer le projet sur votre ordinateur, vous avez besoin de l'un des deux environnements suivants :
 
-- **PHP 8.0 ou supérieur** (recommandé : PHP 8.1+)
-- Les extensions PHP suivantes :
+- **PHP 8.0 ou supérieur** (recommandé : PHP 8.1+) avec les extensions :
   - `curl` (pour contacter l'API Audiomack et relayer les flux audio)
   - `mbstring` (pour gérer correctement les textes UTF-8)
-- *(Optionnel)* **Node.js** si vous souhaitez démarrer le projet avec `npm run dev` (le script `demarrage.mjs` vérifie si PHP est installé et tente de l'installer sur Debian/Ubuntu avec `apt-get` s'il est absent).
+- **Ou Node.js 18+** (recommandé : Node.js 22) : si PHP n'est pas installé, `npm run dev` démarre automatiquement un serveur Node.js compatible sur le port `3000`.
 
 Pour vérifier que PHP et ses extensions sont bien présents dans votre terminal :
 
@@ -80,7 +79,7 @@ php -S 0.0.0.0:3000 routeur.php
 npm run dev
 ```
 
-*(Cette commande exécute `demarrage.mjs`, qui lance `php -S 0.0.0.0:3000 routeur.php`.)*
+*(Cette commande exécute `demarrage.mjs`, qui lance `php -S 0.0.0.0:3000 routeur.php` si PHP est installé, ou bascule automatiquement sur un serveur Node.js intégré sur le port `3000` sinon.)*
 
 ### 4. Ouvrir dans le navigateur
 
@@ -98,7 +97,7 @@ Pour arrêter le serveur, appuyez sur `Ctrl + C` dans le terminal.
 
 1. **Rechercher une musique ou un artiste**
    - Saisissez un mot-clé (ex. `amapiano`) dans la barre de recherche.
-   - Choisissez éventuellement une suggestion dans la liste déroulante, puis cliquez sur **Search** (ou appuyez sur `Entrée`).
+   - Choisissez éventuellement une suggestion dans la liste déroulante, puis cliquez sur **Rechercher** (ou appuyez sur `Entrée`).
    - Parcourez les résultats, changez de page ou cliquez sur un nom d'artiste pour ouvrir sa fiche complète.
 
 2. **Analyser un lien ou un identifiant Audiomack**
@@ -108,7 +107,7 @@ Pour arrêter le serveur, appuyez sur `Ctrl + C` dans le terminal.
      - Playlist : `https://audiomack.com/artiste/playlist/nom-playlist`
      - Artiste : `https://audiomack.com/nom-artiste`
      - Identifiant numérique de morceau : `24088244`
-   - Le bouton passe automatiquement à **Analyze** : cliquez dessus pour charger toutes les informations.
+   - Le bouton passe automatiquement à **Analyser** : cliquez dessus pour charger toutes les informations.
 
 3. **Écouter et naviguer**
    - Cliquez sur la pochette ou le bouton lecture d'une carte pour lancer le morceau dans le **lecteur dock** en bas de page.
@@ -127,7 +126,7 @@ Pour arrêter le serveur, appuyez sur `Ctrl + C` dans le terminal.
 ├── index.php                       # Point d'entrée HTML (charge la configuration et la vue)
 ├── routeur.php                     # Routeur pour le serveur PHP intégré (protège les fichiers .php)
 ├── api.php                         # Point d'entrée unique de l'API JSON et du streaming audio
-├── demarrage.mjs                   # Script de démarrage via Node.js (lance PHP sur le port 3000)
+├── demarrage.mjs                   # Script de démarrage (PHP si présent, sinon serveur Node.js sur le port 3000)
 ├── package.json                    # Scripts pratiques : dev, build, lint
 ├── .env.example                    # Exemple de variables d'environnement
 ├── configuration/
@@ -136,7 +135,7 @@ Pour arrêter le serveur, appuyez sur `Ctrl + C` dans le terminal.
 │   └── controleur_audiomack.php    # Orchestration des actions demandées à api.php
 ├── services/
 │   ├── service_oauth.php           # Signature OAuth 1.0a (HMAC-SHA1)
-│   ├── service_har.php             # Lecture de secours des fichiers .har locaux
+│   ├── service_har.php             # Lecture optionnelle de fichiers .har locaux (ignorés s'ils sont absents)
 │   ├── service_client_audiomack.php# Appels HTTP (cURL) simples et parallèles vers l'API Audiomack
 │   ├── service_donnees_artiste.php # Agrégation et pagination des données d'un artiste
 │   ├── service_analyse_url.php     # Validation et résolution des URL Audiomack
@@ -157,9 +156,8 @@ Pour arrêter le serveur, appuyez sur `Ctrl + C` dans le terminal.
 ├── ressources/
 │   ├── js/                         # Logique côté navigateur (recherche, lecteur, onde, artistes, etc.)
 │   └── styles/                     # Feuilles de style CSS modulaires
-├── tests/
-│   └── tests_unitaires.php         # Tests unitaires PHP (7 vérifications)
-└── *.har                           # Captures réseau locales utilisées en secours hors-ligne
+└── tests/
+    └── tests_unitaires.php         # Tests unitaires PHP (les vérifications HAR nécessitent des captures locales)
 ```
 
 Les dossiers `musiques/` (fichiers audio téléchargés) et `donnees/journaux.log` (journaux d'activité) sont créés automatiquement à l'usage et ignorés par Git.
@@ -192,19 +190,21 @@ Toutes les requêtes passent par `/api.php?action=...` :
   php tests/tests_unitaires.php
   ```
 
-  Ce script vérifie la signature OAuth 1.0a, le formatage des durées/ondes, la lecture des fichiers `.har`, l'extraction audio intégrée, la normalisation des artistes/playlists/dons, le stockage local et la pagination.
+  Ce script vérifie la signature OAuth 1.0a, le formatage des durées/ondes, la normalisation des modèles et le stockage local. *(Remarque : les fichiers `.har` ayant été supprimés de la racine, les assertions qui lisent ces captures nécessitent des fichiers `.har` locaux pour passer.)*
 
-- **Vérifier la syntaxe de tous les fichiers PHP** :
+- **Vérifier la syntaxe du projet** :
 
   ```bash
   npm run lint
   ```
 
+  *(Vérifie `demarrage.mjs` avec Node.js et exécute aussi `php -l` sur tous les fichiers PHP si PHP est installé.)*
+
 ---
 
 ## Dépannage rapide
 
-- **`php: command not found`** : PHP n'est pas installé ou pas dans le `PATH`. Installez `php-cli`, `php-curl` et `php-mbstring` (sur Ubuntu/Debian : `sudo apt install php-cli php-curl php-mbstring`).
-- **Le téléchargement ou la recherche échoue hors connexion** : l'application bascule automatiquement sur les fichiers `.har` locaux pour les données capturées. Vérifiez que ces fichiers sont bien présents à la racine du projet.
-- **Erreur d'écriture dans `musiques/` ou `donnees/`** : assurez-vous que l'utilisateur qui lance PHP possède les droits d'écriture sur le dossier du projet.
+- **`php: command not found`** : installez `php-cli`, `php-curl` et `php-mbstring` (sur Ubuntu/Debian : `sudo apt install php-cli php-curl php-mbstring`), ou lancez l'application avec `npm run dev` si vous avez Node.js.
+- **Erreur réseau lors d'une recherche ou d'une analyse** : l'application contacte directement l'API Audiomack en ligne (les anciens fichiers `.har` de secours ont été supprimés). Vérifiez votre connexion Internet et la configuration de `.env`.
+- **Erreur d'écriture dans `musiques/` ou `donnees/`** : assurez-vous que l'utilisateur qui lance le serveur possède les droits d'écriture sur le dossier du projet.
 - **Le port `3000` est déjà utilisé** : arrêtez le programme qui occupe ce port ou lancez PHP sur un autre port, par exemple `php -S 0.0.0.0:8080 routeur.php`.
