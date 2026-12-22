@@ -4,6 +4,34 @@
 
 ---
 
+## Aperçu de l'application
+
+### Page d'accueil
+
+![Page d'accueil AM Scraper](./CAPTURES/page_initiale.png)
+
+*Page initiale avec la barre de recherche (titre, artiste ou URL Audiomack) et la forme d'onde.*
+
+### Résultats de recherche
+
+![Résultats de recherche AM Scraper](./CAPTURES/les_resultats_de_recherche.png)
+
+*Grille des résultats avec filtres (`Tout`, `Titres`, `Albums`), tri (`Populaires`, `Récents`), nombre d'écoutes et actions `Analyser` / `Écouter`.*
+
+### Lecture depuis les résultats
+
+![Lecteur dock en bas d'écran pendant la lecture](./CAPTURES/lecture_dans_les_recherches.png)
+
+*Lecture directe d'un titre depuis la recherche avec le lecteur persistant en bas d'écran (forme d'onde interactive, vitesse, volume et téléchargement).*
+
+### Page d'analyse d'un morceau
+
+![Fiche détaillée d'un morceau](./CAPTURES/page_track.png)
+
+*Fiche complète d'un morceau analysé par URL : pochette, statistiques d'écoute, téléchargement audio, lien Audiomack et lecteur à forme d'onde.*
+
+---
+
 ## Fonctionnalités principales
 
 - **Recherche et suggestions en direct** : tapez le nom d'un artiste ou d'un morceau pour obtenir des suggestions automatiques et parcourir les résultats page par page (avec filtres `Tout`, `Titres`, `Albums` et tri `Populaires`, `Récents`).
@@ -156,6 +184,7 @@ Pour arrêter le serveur, appuyez sur `Ctrl + C` dans le terminal.
 ├── ressources/
 │   ├── js/                         # Logique côté navigateur (recherche, lecteur, onde, artistes, etc.)
 │   └── styles/                     # Feuilles de style CSS modulaires
+├── CAPTURES/                       # Captures d'écran illustrant les pages de l'application
 └── tests/
     └── tests_unitaires.php         # Tests unitaires PHP (les vérifications HAR nécessitent des captures locales)
 ```
